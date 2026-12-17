@@ -1,0 +1,10 @@
+{
+  "name": "geladinho-do-corado",
+  "private": true,
+  "description": "Bundle das frutas 3D do topo (three.js). Rode 'npm install' e 'npm run bundle' só se mexer em ice3d/ice3d.js.",
+  "scripts": {
+    "bundle": "esbuild ice3d/ice3d.js --bundle --minify --format=iife --target=es2019 --outfile=ice3d/ice3d.min.js",
+    "build": "npm run bundle && python3 build.py"
+  },
+  "devDependencies": { "three": "^0.187.0", "esbuild": "^0.28.2" }
+}
