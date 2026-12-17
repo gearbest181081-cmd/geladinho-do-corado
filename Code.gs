@@ -1,11 +1,29 @@
 /* Site dos geladinhos - Google Apps Script
    Guarda tudo na planilha onde este script foi criado, em 3 abas: Config, Pessoas e Movimentos. */
 
+/* O site fica no GitHub Pages e conversa com esta planilha por doPost.
+   (Se existir um arquivo HTML "index" no projeto, o próprio link /exec também abre o site.) */
 function doGet() {
-  return HtmlService.createHtmlOutputFromFile('index')
-    .setTitle('Geladinho do Corado')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  try {
+    return HtmlService.createHtmlOutputFromFile('index')
+      .setTitle('Geladinho do Corado')
+      .addMetaTag('viewport', 'width=device-width, initial-scale=1')
+      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  } catch (e) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, servico: 'Geladinho do Corado' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doPost(e) {
+  var out;
+  try {
+    var body = JSON.parse(e.postData.contents);
+    out = gelApi(String(body.call || ''), body.args || {});
+  } catch (err) {
+    out = { __erro: String(err && err.message || err) };
+  }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }
 
 var ABAS = {

@@ -13,6 +13,8 @@ assert '@@FX' not in s
 g={n[:-4]:base64.b64encode(open('ice3d/models/'+n,'rb').read()).decode() for n in os.listdir('ice3d/models') if n.endswith('.glb')}
 s=s.replace('/*GLB*/','window.GEL_GLB='+json.dumps(g)+';')
 s=s.replace('/*ICE3D*/',open('ice3d/ice3d.min.js').read().replace('</script','<\\/script'))
-os.makedirs('dist',exist_ok=True); open('dist/index.html','w').write(s); open('google-planilha/index.html','w').write(s)
+api=open('api-url.txt').read().strip() if os.path.exists('api-url.txt') else ''
+s=s.replace('/*APIURL*/',api)
+os.makedirs('docs',exist_ok=True); open('docs/index.html','w').write(s); open('docs/.nojekyll','w').write('')
 import shutil; shutil.copy('logic.js','google-planilha/Logica.gs'); shutil.copy('Code.gs','google-planilha/Code.gs')
-print('dist/index.html', len(s)//1024, 'KB')
+print('docs/index.html', len(s)//1024, 'KB')

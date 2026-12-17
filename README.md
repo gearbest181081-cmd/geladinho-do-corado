@@ -8,7 +8,7 @@ Site para controlar o "fiado" dos geladinhos vendidos na geladeira do trabalho.
 
 ## Como funciona
 
-Tudo fica em um único arquivo, `dist/index.html`, gerado a partir das partes abaixo:
+Tudo fica em um único arquivo, `docs/index.html` (publicado no GitHub Pages), gerado a partir das partes abaixo:
 
 | Arquivo | O que é |
 |---|---|
@@ -20,12 +20,12 @@ Tudo fica em um único arquivo, `dist/index.html`, gerado a partir das partes ab
 | `img/` | Logo, fundo do topo e frutas |
 | `ice3d/` | Frutas 3D do topo (three.js) e os modelos `.glb` já otimizados |
 
-Abrindo `dist/index.html` direto no navegador, o site roda em **modo demonstração**, salvando os dados só naquele aparelho. A senha da vendedora na demonstração é `1234`.
+Abrindo `docs/index.html` direto no navegador, o site roda em **modo demonstração**, salvando os dados só naquele aparelho. A senha da vendedora na demonstração é `1234`.
 
 ## Gerar o site
 
 ```bash
-python3 build.py          # gera dist/index.html e a pasta google-planilha/
+python3 build.py          # gera docs/index.html (o site publicado)
 ```
 
 Só se mexer em `ice3d/ice3d.js`:
@@ -35,9 +35,13 @@ npm install
 npm run build
 ```
 
-## Colocar no ar com Google Planilhas
+## Banco de dados
 
-Siga o [passo a passo](google-planilha/PASSO-A-PASSO.md). Em resumo: crie uma planilha, abra **Extensões → Apps Script**, cole `Code.gs`, `Logica.gs` e `index.html` da pasta `google-planilha/`, rode `configurar` uma vez e publique como app da Web.
+Hoje o site publicado roda em **modo demonstração**: cada aparelho guarda os próprios dados. O próximo passo é ligar um banco de dados (Supabase). A versão com Google Planilhas também está pronta, veja abaixo.
+
+## Opção: Google Planilhas
+
+Siga o [passo a passo](google-planilha/PASSO-A-PASSO.md). Em resumo: crie uma planilha, abra **Extensões → Apps Script**, cole `Code.gs` e `Logica.gs` da pasta `google-planilha/`, rode `configurar` uma vez e publique como app da Web. Depois coloque o link `/exec` no arquivo `api-url.txt` e rode `python3 build.py`.
 
 ## Créditos
 
